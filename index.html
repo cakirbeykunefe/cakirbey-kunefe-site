@@ -9,670 +9,63 @@
 <title>Çakırbey Künefe</title>
 
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  background: #080808;
-  color: white;
-  font-family: Arial, sans-serif;
-}
-
-a {
-  text-decoration: none;
-  color: inherit;
-}
-
-button, input, textarea {
-  font: inherit;
-}
-
-.container {
-  width: 90%;
-  max-width: 1150px;
-  margin: auto;
-}
-
-header {
-  background: #050505;
-  border-bottom: 1px solid #303030;
-  position: sticky;
-  top: 0;
-  z-index: 100;
-}
-
-.nav {
-  min-height: 75px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 15px;
-}
-
-.logo {
-  font-family: Georgia, serif;
-  font-size: 23px;
-  font-weight: bold;
-}
-
-.logo span {
-  color: #e5bd45;
-}
-
-.nav-links {
-  display: flex;
-  align-items: center;
-  gap: 22px;
-}
-
-.nav-links a {
-  font-size: 12px;
-  color: #ddd;
-  letter-spacing: 1px;
-}
-
-.nav-links a:hover {
-  color: #e5bd45;
-}
-
-.cart-nav {
-  background: #e5bd45;
-  color: #080808;
-  border: 0;
-  padding: 11px 14px;
-  font-size: 12px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-.cart-count {
-  background: #080808;
-  color: #e5bd45;
-  border-radius: 50%;
-  padding: 3px 7px;
-  margin-left: 5px;
-}
-
-.menu-toggle {
-  display: none;
-  background: transparent;
-  border: 1px solid #444;
-  color: white;
-  padding: 8px 12px;
-  font-size: 20px;
-  cursor: pointer;
-}
-
-/* ANA SAYFA */
-
-.hero {
-  min-height: 570px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 80px 20px;
-  background: radial-gradient(ellipse at center, #222 0%, #080808 65%);
-}
-
-.hero-content {
-  max-width: 750px;
-}
-
-.eyebrow {
-  color: #e5bd45;
-  font-size: 12px;
-  letter-spacing: 5px;
-  margin-bottom: 20px;
-  text-transform: uppercase;
-}
-
-.hero h1 {
-  font-family: Georgia, serif;
-  font-size: clamp(55px, 9vw, 90px);
-  font-weight: normal;
-  line-height: 1.1;
-}
-
-.hero p {
-  color: #bbb;
-  max-width: 580px;
-  margin: 25px auto;
-  line-height: 1.8;
-}
-
-.btn {
-  display: inline-block;
-  padding: 14px 22px;
-  margin: 5px;
-  background: white;
-  color: black;
-  font-size: 12px;
-  font-weight: bold;
-  letter-spacing: 1px;
-  border: 0;
-  cursor: pointer;
-  transition: .3s;
-}
-
-.btn:hover {
-  background: #e5bd45;
-}
-
-.btn.outline {
-  background: transparent;
-  color: white;
-  border: 1px solid #777;
-}
-
-/* GENEL BÖLÜMLER */
-
-section {
-  padding: 75px 0;
-}
-
-.section-head {
-  text-align: center;
-  margin-bottom: 40px;
-}
-
-.section-head h2,
-.story h2 {
-  font-family: Georgia, serif;
-  font-size: clamp(34px, 5vw, 48px);
-  font-weight: normal;
-  margin-bottom: 12px;
-}
-
-.section-head p {
-  color: #aaa;
-  line-height: 1.7;
-}
-
-/* HİKAYEMİZ */
-
-.story {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 40px;
-  align-items: center;
-}
-
-.story p {
-  color: #bbb;
-  line-height: 1.9;
-  margin-bottom: 15px;
-}
-
-.date {
-  display: inline-block;
-  color: #e5bd45;
-  border: 1px solid #444;
-  padding: 10px 15px;
-  letter-spacing: 2px;
-  margin-top: 10px;
-}
-
-.story-panel {
-  min-height: 260px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  background: linear-gradient(145deg, #191919, #0b0b0b);
-  border: 1px solid #333;
-  padding: 25px;
-}
-
-.story-panel strong {
-  color: #e5bd45;
-  font-family: Georgia, serif;
-  font-size: 30px;
-  font-weight: normal;
-}
-
-.story-panel span {
-  display: block;
-  color: #aaa;
-  font-size: 11px;
-  letter-spacing: 3px;
-  margin-top: 10px;
-}
-
-/* MENÜ */
-
-#menu {
-  background: #0d0d0d;
-  border-top: 1px solid #222;
-  border-bottom: 1px solid #222;
-}
-
-.tabs {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-bottom: 35px;
-}
-
-.tab {
-  background: transparent;
-  color: white;
-  border: 1px solid #555;
-  padding: 13px 20px;
-  cursor: pointer;
-  font-size: 12px;
-  letter-spacing: 1px;
-  transition: .3s;
-}
-
-.tab.active,
-.tab:hover {
-  background: #e5bd45;
-  color: black;
-  border-color: #e5bd45;
-}
-
-.menu-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-}
-
-.product {
-  background: #141414;
-  border: 1px solid #333;
-  padding: 23px;
-  display: flex;
-  flex-direction: column;
-  min-height: 210px;
-}
-
-.product h3 {
-  font-family: Georgia, serif;
-  font-weight: normal;
-  font-size: 21px;
-  margin-bottom: 10px;
-}
-
-.product p {
-  color: #aaa;
-  font-size: 13px;
-  margin-bottom: 15px;
-}
-
-.product-bottom {
-  margin-top: auto;
-}
-
-.price-line {
-  color: #e5bd45;
-  font-weight: bold;
-  font-size: 18px;
-  margin-bottom: 12px;
-}
-
-.size-select {
-  width: 100%;
-  background: #222;
-  color: white;
-  border: 1px solid #555;
-  padding: 12px;
-  margin-bottom: 12px;
-}
-
-.add-cart {
-  display: block;
-  width: 100%;
-  text-align: center;
-  background: #e5bd45;
-  color: #080808;
-  font-size: 12px;
-  font-weight: bold;
-  letter-spacing: 1px;
-  padding: 13px;
-  border: none;
-  cursor: pointer;
-  transition: .3s;
-}
-
-.add-cart:hover {
-  background: white;
-}
-
-/* SEPET */
-
-#sepet {
-  background: #080808;
-  border-bottom: 1px solid #333;
-}
-
-.cart-box {
-  max-width: 850px;
-  margin: auto;
-  background: #121212;
-  border: 1px solid #333;
-  padding: 25px;
-}
-
-.cart-empty {
-  text-align: center;
-  padding: 35px 10px;
-  color: #aaa;
-}
-
-.cart-empty .empty-icon {
-  font-size: 40px;
-  margin-bottom: 12px;
-}
-
-.cart-item {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 15px;
-  padding: 18px 0;
-  border-bottom: 1px solid #333;
-}
-
-.cart-item h3 {
-  font-family: Georgia, serif;
-  font-size: 18px;
-  font-weight: normal;
-  margin-bottom: 7px;
-}
-
-.cart-item small {
-  color: #aaa;
-}
-
-.cart-item-price {
-  color: #e5bd45;
-  font-weight: bold;
-  margin-top: 8px;
-}
-
-.quantity-controls {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-top: 10px;
-}
-
-.quantity-controls button {
-  width: 30px;
-  height: 30px;
-  background: #292929;
-  color: white;
-  border: 1px solid #555;
-  cursor: pointer;
-}
-
-.quantity-controls span {
-  min-width: 20px;
-  text-align: center;
-}
-
-.remove-item {
-  background: transparent;
-  color: #e58a8a;
-  border: none;
-  cursor: pointer;
-  font-size: 12px;
-  margin-top: 10px;
-}
-
-.cart-summary {
-  margin-top: 25px;
-  padding-top: 20px;
-  border-top: 1px solid #444;
-}
-
-.summary-line {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 20px;
-}
-
-.total-price {
-  color: #e5bd45;
-  font-size: 25px;
-  font-weight: bold;
-}
-
-.cart-actions {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
-.checkout-btn {
-  flex: 1;
-  min-width: 180px;
-  background: #e5bd45;
-  color: #080808;
-  border: 0;
-  padding: 15px;
-  font-size: 13px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-.clear-btn {
-  background: transparent;
-  border: 1px solid #555;
-  color: #ddd;
-  padding: 15px;
-  cursor: pointer;
-}
-
-/* MÜŞTERİ BİLGİLERİ */
-
-.checkout-panel {
-  display: none;
-  max-width: 850px;
-  margin: 25px auto 0;
-  padding: 25px;
-  background: #141414;
-  border: 1px solid #444;
-}
-
-.checkout-panel.open {
-  display: block;
-}
-
-.checkout-panel h3 {
-  font-family: Georgia, serif;
-  font-size: 25px;
-  font-weight: normal;
-  margin-bottom: 10px;
-}
-
-.checkout-panel > p {
-  color: #aaa;
-  font-size: 13px;
-  line-height: 1.6;
-  margin-bottom: 22px;
-}
-
-.form-group {
-  margin-bottom: 17px;
-}
-
-.form-group label {
-  display: block;
-  color: #ddd;
-  font-size: 13px;
-  margin-bottom: 8px;
-}
-
-.form-group input,
-.form-group textarea {
-  width: 100%;
-  background: #080808;
-  color: white;
-  border: 1px solid #444;
-  padding: 14px;
-  outline: none;
-  border-radius: 0;
-}
-
-.form-group input:focus,
-.form-group textarea:focus {
-  border-color: #e5bd45;
-}
-
-.form-group textarea {
-  min-height: 90px;
-  resize: vertical;
-}
-
-.checkout-buttons {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
-.send-order {
-  flex: 1;
-  min-width: 200px;
-  background: #e5bd45;
-  color: #080808;
-  border: 0;
-  padding: 15px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-.cancel-checkout {
-  background: transparent;
-  color: white;
-  border: 1px solid #555;
-  padding: 15px;
-  cursor: pointer;
-}
-
-/* İLETİŞİM */
-
-.contact-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 18px;
-}
-
-.contact-card {
-  background: #141414;
-  border: 1px solid #333;
-  padding: 30px;
-  text-align: center;
-}
-
-.contact-card h3 {
-  font-family: Georgia, serif;
-  font-size: 24px;
-  font-weight: normal;
-  margin-bottom: 12px;
-}
-
-.contact-card p {
-  color: #aaa;
-  margin-bottom: 15px;
-  line-height: 1.6;
-}
-
-/* FOOTER */
-
-footer {
-  border-top: 1px solid #333;
-  padding: 25px 0;
-  text-align: center;
-  color: #888;
-  font-size: 12px;
-  line-height: 2;
-}
-
-footer strong {
-  color: white;
-  font-family: Georgia, serif;
-  font-size: 17px;
-}
-
-/* MOBİL */
-
-@media(max-width: 760px) {
-
-  .menu-toggle {
-    display: block;
-  }
-
-  .nav {
-    flex-wrap: wrap;
-  }
-
-  .nav-links {
-    display: none;
-    position: absolute;
-    top: 75px;
-    left: 0;
-    right: 0;
-    background: #080808;
-    padding: 25px 5%;
-    flex-direction: column;
-    align-items: flex-start;
-    border-bottom: 1px solid #333;
-  }
-
-  .nav-links.open {
-    display: flex;
-  }
-
-  .menu-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .story {
-    grid-template-columns: 1fr;
-  }
-
-  .contact-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .cart-box {
-    padding: 17px;
-  }
-
-  .cart-item {
-    grid-template-columns: 1fr;
-  }
-
-  .cart-item-right {
-    text-align: left;
-  }
-
-  section {
-    padding: 55px 0;
-  }
-
-  .hero {
-    min-height: 500px;
-  }
-
-  .logo {
-    font-size: 19px;
-  }
-
-  .cart-nav {
-    padding: 9px;
-    font-size: 11px;
-  }
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Arial,sans-serif;background:#080808;color:#fff;line-height:1.6}
+header{position:sticky;top:0;z-index:100;background:#050505;border-bottom:1px solid #292929}
+.nav{max-width:1150px;margin:auto;padding:17px 20px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:22px;font-weight:800;letter-spacing:1px;color:#e5bd45}
+nav{display:flex;gap:22px}
+nav a{color:#fff;text-decoration:none;font-size:14px}
+nav a:hover{color:#e5bd45}
+.menu-toggle{display:none;background:none;border:0;color:white;font-size:27px}
+.container{max-width:1150px;margin:auto;padding:0 20px}
+.hero{min-height:440px;display:flex;align-items:center;justify-content:center;text-align:center;padding:70px 20px;background:linear-gradient(#0009,#000b),radial-gradient(ellipse at center,#333,#080808 70%)}
+.hero h1{font-size:clamp(38px,7vw,70px);letter-spacing:2px}
+.hero h1 span{color:#e5bd45}
+.hero p{color:#ccc;margin:15px 0 25px}
+.btn{display:inline-block;background:#e5bd45;color:#111;padding:13px 23px;border:0;border-radius:5px;font-weight:bold;text-decoration:none;cursor:pointer}
+.btn:hover{background:#f3d36d}
+section{padding:65px 0}
+.section-title{text-align:center;font-size:32px;margin-bottom:12px}
+.section-sub{text-align:center;color:#aaa;margin-bottom:30px}
+.story{max-width:800px;margin:auto;text-align:center;color:#ccc}
+.story strong{color:#e5bd45}
+.tabs{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:25px 0}
+.tab{padding:11px 18px;background:#171717;border:1px solid #383838;color:#fff;border-radius:5px;cursor:pointer}
+.tab.active,.tab:hover{background:#e5bd45;color:#111;border-color:#e5bd45}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.product{background:#141414;border:1px solid #303030;border-radius:9px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.product h3{font-size:19px}
+.product .desc{color:#999;font-size:13px}
+.product select,.product input,.checkout input,.checkout textarea{width:100%;padding:12px;background:#080808;border:1px solid #444;color:#fff;border-radius:5px}
+.price{color:#e5bd45;font-size:21px;font-weight:bold}
+.add{width:100%;padding:12px;background:#e5bd45;color:#111;border:0;border-radius:5px;font-weight:bold;cursor:pointer}
+.add:hover{background:#f3d36d}
+.cart-box{max-width:800px;margin:auto;background:#141414;border:1px solid #333;border-radius:9px;padding:22px}
+.cart-item{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid #333;align-items:center}
+.cart-item small{display:block;color:#aaa}
+.qty{display:flex;align-items:center;gap:10px}
+.qty button{background:#292929;color:white;border:0;border-radius:4px;padding:6px 11px;cursor:pointer}
+.remove{background:none!important;color:#e58b8b!important}
+.cart-total{display:flex;justify-content:space-between;font-size:22px;font-weight:bold;padding:20px 0;color:#e5bd45}
+.cart-actions{display:flex;gap:10px;flex-wrap:wrap}
+.secondary{background:#333;color:white}
+.empty{text-align:center;color:#aaa;padding:20px}
+.checkout{display:none;max-width:800px;margin:20px auto 0;background:#141414;padding:22px;border:1px solid #333;border-radius:9px}
+.checkout h3{margin-bottom:15px}
+.checkout label{display:block;margin:12px 0 6px;color:#ccc}
+.checkout textarea{min-height:90px;resize:vertical}
+.contact{text-align:center;color:#ccc}
+.contact a{color:#e5bd45;text-decoration:none}
+footer{background:#050505;border-top:1px solid #292929;text-align:center;padding:25px;color:#888;font-size:13px}
+@media(max-width:700px){
+ nav{display:none;position:absolute;top:65px;left:0;width:100%;background:#050505;padding:20px;flex-direction:column;gap:17px}
+ nav.open{display:flex}
+ .menu-toggle{display:block}
+ .hero{min-height:380px}
+ .section-title{font-size:27px}
+ .cart-item{align-items:flex-start;flex-direction:column}
 }
 </style>
 </head>
@@ -680,876 +73,333 @@ footer strong {
 <body>
 
 <header>
-  <div class="container nav">
-
-    <a href="#anasayfa" class="logo">
-      ÇAKIRBEY <span>KÜNEFE</span>
-    </a>
-
-    <nav class="nav-links" id="navLinks">
-      <a href="#anasayfa">ANA SAYFA</a>
-      <a href="#hikayemiz">HİKÂYEMİZ</a>
-      <a href="#menu">MENÜ</a>
-      <a href="#sepet">SEPETİM</a>
-      <a href="#iletisim">İLETİŞİM</a>
-    </nav>
-
-    <button class="cart-nav" id="cartNav">
-      SEPETİM
-      <span class="cart-count" id="cartCount">0</span>
-    </button>
-
-    <button class="menu-toggle" id="menuToggle">☰</button>
-
-  </div>
+ <div class="nav">
+  <div class="logo">ÇAKIRBEY KÜNEFE</div>
+  <button class="menu-toggle" onclick="toggleMenu()" aria-label="Menüyü aç">☰</button>
+  <nav id="navigation">
+   <a href="#anasayfa" onclick="closeMenu()">Ana Sayfa</a>
+   <a href="#hikayemiz" onclick="closeMenu()">Hikâyemiz</a>
+   <a href="#menu" onclick="closeMenu()">Menü</a>
+   <a href="#sepetim" onclick="closeMenu()">Sepetim</a>
+   <a href="#iletisim" onclick="closeMenu()">İletişim</a>
+  </nav>
+ </div>
 </header>
 
 <main>
-
-<!-- ANA SAYFA -->
-
 <section class="hero" id="anasayfa">
-  <div class="hero-content">
-
-    <div class="eyebrow">Gelenekten gelen lezzet</div>
-
-    <h1>Çakırbey<br>Künefe</h1>
-
-    <p>
-      Geleneksel tatları özenle hazırlıyor,
-      her porsiyonda lezzeti ve misafirperverliği buluşturuyoruz.
-    </p>
-
-    <a href="#menu" class="btn">MENÜYÜ KEŞFET</a>
-
-    <a href="https://wa.me/c/905304540627"
-       target="_blank" class="btn outline">
-      WHATSAPP KATALOĞU
-    </a>
-
-  </div>
+ <div>
+  <h1>ÇAKIRBEY <span>KÜNEFE</span></h1>
+  <p>Gelenekten gelen lezzet, özenle hazırlanan sunum.</p>
+  <a href="#menu" class="btn">MENÜYÜ KEŞFET</a>
+ </div>
 </section>
-
-<!-- HİKAYEMİZ -->
 
 <section id="hikayemiz">
-  <div class="container story">
-
-    <div>
-      <div class="eyebrow">Bizim hikâyemiz</div>
-
-      <h2>Lezzetin gelenekle buluştuğu yer</h2>
-
-      <p>
-        Çakırbey Künefe’de geleneksel tatlara,
-        özenli hazırlığa ve misafir memnuniyetine
-        önem veriyoruz.
-      </p>
-
-      <p>
-        Künefeden katmere, kadayıftan baklavaya
-        uzanan lezzetlerimizi sizlerle buluşturuyoruz.
-      </p>
-
-      <div class="date">19.09.2026</div>
-    </div>
-
-    <div class="story-panel">
-      <div>
-        <strong>Çakırbey Künefe</strong>
-        <span>GELENEKSEL LEZZET • ÖZENLİ SUNUM</span>
-      </div>
-    </div>
-
+ <div class="container">
+  <h2 class="section-title">Hikâyemiz</h2>
+  <p class="section-sub">Gelenekten gelen lezzet</p>
+  <div class="story">
+   <p>Çakırbey Künefe olarak geleneksel tatları özenli sunumla buluşturuyoruz. Her siparişte lezzete ve memnuniyete önem veriyoruz.</p>
+   <p style="margin-top:15px">Kuruluş tarihi: <strong>19.09.2026</strong></p>
   </div>
+ </div>
 </section>
-
-<!-- MENÜ -->
 
 <section id="menu">
-  <div class="container">
+ <div class="container">
+  <h2 class="section-title">Menümüz</h2>
+  <p class="section-sub">Dilediğin lezzeti seç, sepetine ekle.</p>
 
-    <div class="section-head">
-      <div class="eyebrow">Lezzetlerimiz</div>
-      <h2>Menümüz</h2>
-      <p>
-        Ürünlerinizi seçin, sepetinize ekleyin ve siparişinizi tamamlayın.
-      </p>
-    </div>
-
-    <div class="tabs">
-      <button class="tab active" data-category="kunefe">KÜNEFELER</button>
-      <button class="tab" data-category="katmer">KATMERLER</button>
-      <button class="tab" data-category="kadayif">KADAYIFLAR</button>
-      <button class="tab" data-category="baklava">BAKLAVALAR</button>
-    </div>
-
-    <div class="menu-grid" id="menuGrid"></div>
-
+  <div class="tabs">
+   <button class="tab active" onclick="showCategory('kunefe',this)">Künefeler</button>
+   <button class="tab" onclick="showCategory('katmer',this)">Katmerler</button>
+   <button class="tab" onclick="showCategory('kadayif',this)">Kadayıflar</button>
+   <button class="tab" onclick="showCategory('baklava',this)">Baklavalar</button>
   </div>
+
+  <div class="products" id="products"></div>
+ </div>
 </section>
 
-<!-- SEPET -->
+<section id="sepetim">
+ <div class="container">
+  <h2 class="section-title">Sepetim</h2>
+  <p class="section-sub">Siparişini buradan düzenleyebilirsin.</p>
 
-<section id="sepet">
-  <div class="container">
-
-    <div class="section-head">
-      <div class="eyebrow">Siparişiniz</div>
-      <h2>Alışveriş Sepetim</h2>
-      <p>
-        Seçtiğiniz bütün ürünleri buradan kontrol edebilirsiniz.
-      </p>
-    </div>
-
-    <div class="cart-box">
-
-      <div id="cartItems"></div>
-
-      <div class="cart-summary" id="cartSummary" hidden>
-
-        <div class="summary-line">
-          <strong>GENEL TOPLAM</strong>
-          <span class="total-price" id="cartTotal">0 TL</span>
-        </div>
-
-        <div class="cart-actions">
-          <button class="checkout-btn" id="checkoutBtn">
-            SİPARİŞİ TAMAMLA
-          </button>
-
-          <button class="clear-btn" id="clearCartBtn">
-            SEPETİ TEMİZLE
-          </button>
-        </div>
-
-      </div>
-
-    </div>
-
-    <!-- BİLGİ FORMU: SADECE SİPARİŞİ TAMAMLARKEN AÇILIR -->
-
-    <div class="checkout-panel" id="checkoutPanel">
-
-      <h3>Sipariş Bilgileriniz</h3>
-
-      <p>
-        Siparişinizi WhatsApp üzerinden gönderebilmemiz için
-        lütfen aşağıdaki bilgileri doldurun.
-      </p>
-
-      <form id="customerForm">
-
-        <div class="form-group">
-          <label for="customerName">Ad Soyad</label>
-          <input
-            type="text"
-            id="customerName"
-            placeholder="Adınızı ve soyadınızı yazın"
-            autocomplete="name"
-            required
-          >
-        </div>
-
-        <div class="form-group">
-          <label for="customerPhone">Telefon Numarası</label>
-          <input
-            type="tel"
-            id="customerPhone"
-            placeholder="05XX XXX XX XX"
-            autocomplete="tel"
-            inputmode="tel"
-            required
-          >
-        </div>
-
-        <div class="form-group">
-          <label for="customerAddress">Teslimat Adresi</label>
-          <textarea
-            id="customerAddress"
-            placeholder="Mahalle, sokak, bina ve daire numarası..."
-            autocomplete="street-address"
-            required
-          ></textarea>
-        </div>
-
-        <div class="checkout-buttons">
-
-          <button type="submit" class="send-order">
-            WHATSAPP'TAN SİPARİŞİ GÖNDER
-          </button>
-
-          <button type="button"
-                  class="cancel-checkout"
-                  id="cancelCheckout">
-            GERİ DÖN
-          </button>
-
-        </div>
-
-      </form>
-
-    </div>
-
+  <div class="cart-box">
+   <div id="cartItems"><p class="empty">Sepetiniz henüz boş.</p></div>
+   <div class="cart-total">
+    <span>Toplam</span>
+    <span id="cartTotal">0 TL</span>
+   </div>
+   <div class="cart-actions">
+    <button class="btn" onclick="showCheckout()">SİPARİŞİ TAMAMLA</button>
+    <button class="btn secondary" onclick="clearCart()">SEPETİ TEMİZLE</button>
+   </div>
   </div>
-</section>
 
-<!-- İLETİŞİM -->
+  <div class="checkout" id="checkout">
+   <h3>Sipariş Bilgilerin</h3>
+   <form onsubmit="sendOrder(event)">
+    <label>Ad Soyad</label>
+    <input id="customerName" type="text" placeholder="Adınız ve soyadınız" required>
+
+    <label>Telefon Numarası</label>
+    <input id="customerPhone" type="tel" placeholder="05XX XXX XX XX" required>
+
+    <label>Teslimat Adresi</label>
+    <textarea id="customerAddress" placeholder="Açık adresinizi yazınız" required></textarea>
+
+    <button class="btn" type="submit" style="width:100%;margin-top:18px">WHATSAPP İLE SİPARİŞ VER</button>
+   </form>
+  </div>
+ </div>
+</section>
 
 <section id="iletisim">
-  <div class="container">
-
-    <div class="section-head">
-      <div class="eyebrow">Bize ulaşın</div>
-      <h2>İletişim</h2>
-      <p>
-        Sipariş ve detaylı bilgi için bizimle iletişime geçebilirsiniz.
-      </p>
-    </div>
-
-    <div class="contact-grid">
-
-      <div class="contact-card">
-        <h3>WhatsApp İletişim</h3>
-        <p>Çakırbey Künefe sipariş ve bilgi hattı</p>
-
-        <a href="https://wa.me/905304540627"
-           target="_blank" class="btn">
-          +90 530 454 06 27
-        </a>
-      </div>
-
-      <div class="contact-card">
-        <h3>WhatsApp Kataloğu</h3>
-        <p>Ürünlerimizi ve fiyatlarımızı inceleyin.</p>
-
-        <a href="https://wa.me/c/905304540627"
-           target="_blank" class="btn">
-          KATALOĞU GÖRÜNTÜLE
-        </a>
-      </div>
-
-    </div>
-  </div>
+ <div class="container contact">
+  <h2 class="section-title">İletişim</h2>
+  <p>Çakırbey Künefe</p>
+  <p style="margin-top:10px">Telefon: <a href="tel:+905304540627">+90 530 454 06 27</a></p>
+  <p style="margin-top:10px"><a href="https://wa.me/905304540627" target="_blank">WhatsApp üzerinden bize ulaşın</a></p>
+  <p style="margin-top:10px"><a href="https://wa.me/c/905304540627" target="_blank">WhatsApp Kataloğu</a></p>
+ </div>
 </section>
-
 </main>
 
 <footer>
-  <div class="container">
-    <strong>Çakırbey Künefe</strong>
-    <p>© <span id="year"></span> Tüm hakları saklıdır.</p>
-  </div>
+ © <span id="year"></span> Çakırbey Künefe. Tüm hakları saklıdır.
 </footer>
 
 <script>
-
-/* WHATSAPP NUMARASI */
-
-const whatsappNumber = "905304540627";
-
-/* ÜRÜNLER VE FİYATLAR */
-
-const menuData = {
-
-  kunefe: [
-    {
-      name: "Klasik künefe peynirli",
-      prices: {
-        "1 kişilik": 350,
-        "2 kişilik": 650,
-        "4 kişilik": 1200
-      }
-    },
-    {
-      name: "Yeşil künefe",
-      prices: {
-        "1 kişilik": 400,
-        "2 kişilik": 750,
-        "4 kişilik": 1600
-      }
-    },
-    {
-      name: "Fıstıkzade künefe",
-      prices: {
-        "1 kişilik": 450,
-        "2 kişilik": 850,
-        "4 kişilik": 1600
-      }
-    },
-    {
-      name: "Muhteşem üçlü künefe",
-      prices: {
-        "1 kişilik": 450,
-        "2 kişilik": 850,
-        "4 kişilik": 1600
-      }
-    },
-    {
-      name: "Sultan künefe",
-      prices: {
-        "1 kişilik": 450,
-        "2 kişilik": 850,
-        "4 kişilik": 1400
-      }
-    },
-    {
-      name: "Muhteşem ikili künefe",
-      prices: {
-        "1 kişilik": 450,
-        "2 kişilik": 850,
-        "4 kişilik": 1600
-      }
-    },
-    {
-      name: "Paşa künefe",
-      prices: {
-        "1 kişilik": 400,
-        "2 kişilik": 750,
-        "4 kişilik": 1400
-      }
-    },
-    {
-      name: "Hasır künefe",
-      prices: {
-        "1 kişilik": 400,
-        "2 kişilik": 750,
-        "4 kişilik": 1400
-      }
-    },
-    {
-      name: "Çikolatalı hasır künefe",
-      prices: {
-        "1 kişilik": 400,
-        "2 kişilik": 750,
-        "4 kişilik": 1400
-      }
-    }
-  ],
-
-  katmer: [
-    {
-      name: "Klasik katmer",
-      price: 450,
-      detail: "Fiyat"
-    },
-    {
-      name: "Çikolatalı simit katmer",
-      price: 750,
-      detail: "Fiyat"
-    },
-    {
-      name: "Kaymaklı simit katmer",
-      price: 650,
-      detail: "Fiyat"
-    }
-  ],
-
-  kadayif: [
-    {
-      name: "Kaymaklı burma kadayıf",
-      price: 800,
-      detail: "1 kg"
-    },
-    {
-      name: "Fıstıklı burma kadayıf",
-      price: 1200,
-      detail: "1 kg"
-    },
-    {
-      name: "Hasır kadayıf",
-      price: 1200,
-      detail: "1 kg"
-    }
-  ],
-
-  baklava: [
-    {
-      name: "Cevizli baklava",
-      price: 800,
-      detail: "1 kg"
-    },
-    {
-      name: "Fıstıklı Antep baklava",
-      price: 1200,
-      detail: "1 kg"
-    },
-    {
-      name: "Fıstıklı soğuk baklava",
-      price: 1200,
-      detail: "1 kg"
-    },
-    {
-      name: "Midye baklava",
-      price: 1350,
-      detail: "1 kg"
-    },
-    {
-      name: "Fıstıklı sarma baklava",
-      price: 1500,
-      detail: "1 kg"
-    },
-    {
-      name: "İsimli özel baklava",
-      price: 2000,
-      detail: "Gramaj siparişe göre değişir"
-    }
-  ]
-
+const productsData = {
+ kunefe: [
+  {name:"Klasik künefe peynirli",prices:{"1 kişilik":350,"2 kişilik":650,"3 kişilik":900,"4 kişilik":1200}},
+  {name:"Yeşil künefe",prices:{"1 kişilik":400,"2 kişilik":750,"3 kişilik":1200,"4 kişilik":1600}},
+  {name:"Fıstıkzade künefe",prices:{"1 kişilik":450,"2 kişilik":850,"3 kişilik":1200,"4 kişilik":1600}},
+  {name:"Muhteşem üçlü künefe",prices:{"1 kişilik":450,"2 kişilik":850,"3 kişilik":1200,"4 kişilik":1600}},
+  {name:"Sultan künefe",prices:{"1 kişilik":450,"2 kişilik":850,"3 kişilik":1050,"4 kişilik":1400}},
+  {name:"Muhteşem ikili künefe",prices:{"1 kişilik":450,"2 kişilik":850,"3 kişilik":1200,"4 kişilik":1600}},
+  {name:"Paşa künefe",prices:{"1 kişilik":400,"2 kişilik":750,"3 kişilik":1050,"4 kişilik":1400}},
+  {name:"Hasır künefe",prices:{"1 kişilik":400,"2 kişilik":750,"3 kişilik":1050,"4 kişilik":1400}},
+  {name:"Çikolatalı hasır künefe",prices:{"1 kişilik":400,"2 kişilik":750,"3 kişilik":1050,"4 kişilik":1400}}
+ ],
+ katmer: [
+  {name:"Klasik katmer",price:450,unit:"1 adet"},
+  {name:"Çikolatalı simit katmer",price:750,unit:"1 adet"},
+  {name:"Kaymaklı simit katmer",price:650,unit:"1 adet"}
+ ],
+ kadayif: [
+  {name:"Kaymaklı burma kadayıf",price:800,unit:"1 kg"},
+  {name:"Fıstıklı burma kadayıf",price:1200,unit:"1 kg"},
+  {name:"Hasır kadayıf",price:1200,unit:"1 kg"}
+ ],
+ baklava: [
+  {name:"Cevizli baklava",price:800,unit:"1 kg"},
+  {name:"Fıstıklı Antep baklava",price:1200,unit:"1 kg"},
+  {name:"Fıstıklı soğuk baklava",price:1200,unit:"1 kg"},
+  {name:"Midye baklava",price:1350,unit:"1 kg"},
+  {name:"Fıstıklı sarma baklava",price:1500,unit:"1 kg"},
+  {name:"İsimli özel baklava",price:2000,unit:"Siparişe göre gramaj"}
+ ]
 };
 
-/* FİYAT BİÇİMİ */
-
-function money(value) {
-  return value.toLocaleString("tr-TR") + " TL";
-}
-
-/* SEPET VERİSİ */
-
 let cart = [];
+let currentCategory = "kunefe";
 
-try {
-  const savedCart = localStorage.getItem("cakirbeyCart");
-  cart = savedCart ? JSON.parse(savedCart) : [];
-
-  if (!Array.isArray(cart)) {
-    cart = [];
-  }
-} catch (error) {
-  cart = [];
+function money(value){
+ return value.toLocaleString("tr-TR")+" TL";
 }
 
-/* SEPETİ KAYDET */
-
-function saveCart() {
-  localStorage.setItem("cakirbeyCart", JSON.stringify(cart));
-  renderCart();
+function toggleMenu(){
+ document.getElementById("navigation").classList.toggle("open");
+}
+function closeMenu(){
+ document.getElementById("navigation").classList.remove("open");
 }
 
-/* SEPETE ÜRÜN EKLE */
-
-function addToCart(item, size, price) {
-
-  const key = item.name + "|" + (size || "");
-
-  const existing = cart.find(product => product.key === key);
-
-  if (existing) {
-    existing.quantity += 1;
-  } else {
-    cart.push({
-      key: key,
-      name: item.name,
-      size: size || "",
-      price: Number(price),
-      quantity: 1
-    });
-  }
-
-  saveCart();
-
-  const cartButton = document.getElementById("cartNav");
-  cartButton.textContent =
-    "SEPETİM (" + cart.reduce((sum, p) => sum + p.quantity, 0) + ")";
-
-  document.getElementById("cartCount").textContent =
-    cart.reduce((sum, p) => sum + p.quantity, 0);
-
+function showCategory(category,button){
+ currentCategory = category;
+ document.querySelectorAll(".tab").forEach(tab=>tab.classList.remove("active"));
+ button.classList.add("active");
+ renderProducts();
 }
 
-/* MENÜYÜ GÖSTER */
+function renderProducts(){
+ const area = document.getElementById("products");
+ area.innerHTML = "";
 
-const grid = document.getElementById("menuGrid");
+ productsData[currentCategory].forEach((product,index)=>{
+  const card = document.createElement("div");
+  card.className = "product";
 
-function renderMenu(category) {
+  let selector = "";
+  if(product.prices){
+   selector = `
+    <select id="size-${index}" onchange="updateProductPrice(${index})">
+     ${Object.keys(product.prices).map(size=>`<option value="${size}">${size}</option>`).join("")}
+    </select>
+    <div class="price" id="price-${index}">${money(product.prices["1 kişilik"])}</div>
+   `;
+  }else{
+   selector = `
+    <p class="desc">${product.unit}</p>
+    <div class="price">${money(product.price)}</div>
+   `;
+  }
 
-  grid.innerHTML = "";
-
-  menuData[category].forEach(item => {
-
-    const card = document.createElement("article");
-    card.className = "product";
-
-    const heading = document.createElement("h3");
-    heading.textContent = item.name;
-    card.appendChild(heading);
-
-    const detail = document.createElement("p");
-    const bottom = document.createElement("div");
-    bottom.className = "product-bottom";
-
-    if (item.prices) {
-
-      detail.textContent = "Porsiyon seçiminizi yapın.";
-      card.appendChild(detail);
-
-      const select = document.createElement("select");
-      select.className = "size-select";
-
-      Object.entries(item.prices).forEach(([size, price]) => {
-
-        const option = document.createElement("option");
-        option.value = size;
-        option.textContent = size + " — " + money(price);
-        select.appendChild(option);
-
-      });
-
-      card.appendChild(select);
-
-      const priceLine = document.createElement("div");
-      priceLine.className = "price-line";
-
-      function updatePrice() {
-        priceLine.textContent = money(item.prices[select.value]);
-      }
-
-      updatePrice();
-
-      select.addEventListener("change", updatePrice);
-
-      const addButton = document.createElement("button");
-      addButton.className = "add-cart";
-      addButton.textContent = "SEPETE EKLE";
-
-      addButton.addEventListener("click", () => {
-        const selectedSize = select.value;
-        const selectedPrice = item.prices[selectedSize];
-
-        addToCart(item, selectedSize, selectedPrice);
-
-        addButton.textContent = "SEPETE EKLENDİ ✓";
-
-        setTimeout(() => {
-          addButton.textContent = "SEPETE EKLE";
-        }, 1200);
-      });
-
-      bottom.appendChild(priceLine);
-      bottom.appendChild(addButton);
-
-    } else {
-
-      detail.textContent = item.detail;
-      card.appendChild(detail);
-
-      const priceLine = document.createElement("div");
-      priceLine.className = "price-line";
-      priceLine.textContent = money(item.price);
-
-      const addButton = document.createElement("button");
-      addButton.className = "add-cart";
-      addButton.textContent = "SEPETE EKLE";
-
-      addButton.addEventListener("click", () => {
-
-        addToCart(item, "", item.price);
-
-        addButton.textContent = "SEPETE EKLENDİ ✓";
-
-        setTimeout(() => {
-          addButton.textContent = "SEPETE EKLE";
-        }, 1200);
-
-      });
-
-      bottom.appendChild(priceLine);
-      bottom.appendChild(addButton);
-
-    }
-
-    card.appendChild(bottom);
-    grid.appendChild(card);
-
-  });
-
+  card.innerHTML = `
+   <h3>${product.name}</h3>
+   ${selector}
+   <button class="add" onclick="addToCart(${index})">SEPETE EKLE</button>
+  `;
+  area.appendChild(card);
+ });
 }
 
-/* SEPETİ GÖSTER */
-
-const cartItems = document.getElementById("cartItems");
-const cartSummary = document.getElementById("cartSummary");
-
-function renderCart() {
-
-  cartItems.innerHTML = "";
-
-  const totalQuantity = cart.reduce(
-    (sum, item) => sum + item.quantity, 0
-  );
-
-  document.getElementById("cartCount").textContent = totalQuantity;
-
-  const cartButton = document.getElementById("cartNav");
-  cartButton.innerHTML =
-    'SEPETİM <span class="cart-count" id="cartCount">' +
-    totalQuantity + '</span>';
-
-  if (cart.length === 0) {
-
-    cartItems.innerHTML = `
-      <div class="cart-empty">
-        <div class="empty-icon">🛒</div>
-        <h3>Sepetiniz henüz boş</h3>
-        <p>Menümüzden dilediğiniz ürünleri sepetinize ekleyebilirsiniz.</p>
-      </div>
-    `;
-
-    cartSummary.hidden = true;
-    document.getElementById("checkoutPanel").classList.remove("open");
-    return;
-
-  }
-
-  cartSummary.hidden = false;
-
-  let total = 0;
-
-  cart.forEach((item, index) => {
-
-    const itemTotal = item.price * item.quantity;
-    total += itemTotal;
-
-    const row = document.createElement("div");
-    row.className = "cart-item";
-
-    const left = document.createElement("div");
-
-    const heading = document.createElement("h3");
-    heading.textContent = item.name;
-    left.appendChild(heading);
-
-    const info = document.createElement("small");
-    info.textContent =
-      (item.size ? item.size + " · " : "") +
-      money(item.price) + " / adet";
-
-    left.appendChild(info);
-
-    const controls = document.createElement("div");
-    controls.className = "quantity-controls";
-
-    const minus = document.createElement("button");
-    minus.textContent = "−";
-    minus.setAttribute("aria-label", "Adedi azalt");
-
-    minus.addEventListener("click", () => {
-      changeQuantity(index, -1);
-    });
-
-    const quantity = document.createElement("span");
-    quantity.textContent = item.quantity;
-
-    const plus = document.createElement("button");
-    plus.textContent = "+";
-    plus.setAttribute("aria-label", "Adedi artır");
-
-    plus.addEventListener("click", () => {
-      changeQuantity(index, 1);
-    });
-
-    controls.append(minus, quantity, plus);
-    left.appendChild(controls);
-
-    const remove = document.createElement("button");
-    remove.className = "remove-item";
-    remove.textContent = "Ürünü kaldır";
-
-    remove.addEventListener("click", () => {
-      cart.splice(index, 1);
-      saveCart();
-    });
-
-    left.appendChild(remove);
-
-    const right = document.createElement("div");
-    right.className = "cart-item-right";
-
-    const price = document.createElement("div");
-    price.className = "cart-item-price";
-    price.textContent = money(itemTotal);
-
-    right.appendChild(price);
-
-    row.append(left, right);
-    cartItems.appendChild(row);
-
-  });
-
-  document.getElementById("cartTotal").textContent = money(total);
-
+function updateProductPrice(index){
+ const product = productsData[currentCategory][index];
+ const size = document.getElementById("size-"+index).value;
+ document.getElementById("price-"+index).textContent = money(product.prices[size]);
 }
 
-/* MİKTARI DEĞİŞTİR */
+function addToCart(index){
+ const product = productsData[currentCategory][index];
+ let size = "";
+ let price = product.price;
+ let unit = product.unit || "";
 
-function changeQuantity(index, change) {
+ if(product.prices){
+  size = document.getElementById("size-"+index).value;
+  price = product.prices[size];
+  unit = size;
+ }
 
-  cart[index].quantity += change;
+ const key = product.name+"|"+unit;
+ const existing = cart.find(item=>item.key===key);
 
-  if (cart[index].quantity <= 0) {
-    cart.splice(index, 1);
-  }
-
-  saveCart();
-
+ if(existing){
+  existing.quantity++;
+ }else{
+  cart.push({
+   key,
+   name:product.name,
+   unit,
+   price,
+   quantity:1
+  });
+ }
+ renderCart();
 }
 
-/* SEPETİ TEMİZLE */
+function renderCart(){
+ const area = document.getElementById("cartItems");
+ const totalElement = document.getElementById("cartTotal");
 
-document.getElementById("clearCartBtn").addEventListener("click", () => {
+ if(cart.length===0){
+  area.innerHTML='<p class="empty">Sepetiniz henüz boş.</p>';
+  totalElement.textContent="0 TL";
+  return;
+ }
 
-  if (cart.length === 0) return;
+ area.innerHTML="";
+ let total=0;
 
-  if (confirm("Sepetinizdeki bütün ürünleri silmek istiyor musunuz?")) {
-    cart = [];
-    saveCart();
-  }
+ cart.forEach((item,index)=>{
+  const subtotal=item.price*item.quantity;
+  total+=subtotal;
 
-});
+  const row=document.createElement("div");
+  row.className="cart-item";
+  row.innerHTML=`
+   <div>
+    <strong>${item.name}</strong>
+    <small>${item.unit} · ${money(item.price)} / adet</small>
+    <small>Ara toplam: ${money(subtotal)}</small>
+   </div>
+   <div class="qty">
+    <button onclick="changeQuantity(${index},-1)">−</button>
+    <strong>${item.quantity}</strong>
+    <button onclick="changeQuantity(${index},1)">+</button>
+    <button class="remove" onclick="removeItem(${index})">Sil</button>
+   </div>
+  `;
+  area.appendChild(row);
+ });
 
-/* SİPARİŞİ TAMAMLAMA FORMUNU AÇ */
+ totalElement.textContent=money(total);
+}
 
-document.getElementById("checkoutBtn").addEventListener("click", () => {
+function changeQuantity(index,change){
+ cart[index].quantity+=change;
+ if(cart[index].quantity<=0) cart.splice(index,1);
+ renderCart();
+}
 
-  if (cart.length === 0) {
-    alert("Önce sepetinize ürün ekleyin.");
-    return;
-  }
+function removeItem(index){
+ cart.splice(index,1);
+ renderCart();
+}
 
-  const panel = document.getElementById("checkoutPanel");
-  panel.classList.add("open");
+function clearCart(){
+ cart=[];
+ renderCart();
+ document.getElementById("checkout").style.display="none";
+}
 
-  panel.scrollIntoView({
-    behavior: "smooth",
-    block: "start"
-  });
+function showCheckout(){
+ if(cart.length===0){
+  alert("Önce sepetinize ürün ekleyin.");
+  return;
+ }
+ const checkout=document.getElementById("checkout");
+ checkout.style.display="block";
+ checkout.scrollIntoView({behavior:"smooth",block:"center"});
+}
 
-});
+function sendOrder(event){
+ event.preventDefault();
 
-/* FORMU KAPAT */
+ if(cart.length===0){
+  alert("Sepetiniz boş.");
+  return;
+ }
 
-document.getElementById("cancelCheckout").addEventListener("click", () => {
-  document.getElementById("checkoutPanel").classList.remove("open");
-});
+ const name=document.getElementById("customerName").value.trim();
+ const phone=document.getElementById("customerPhone").value.trim();
+ const address=document.getElementById("customerAddress").value.trim();
 
-/* WHATSAPP SİPARİŞİNİ HAZIRLA */
+ if(!name || !phone || !address){
+  alert("Lütfen tüm bilgileri doldurun.");
+  return;
+ }
 
-document.getElementById("customerForm").addEventListener("submit", event => {
+ let total=0;
+ let message="Merhaba, Çakırbey Künefe üzerinden sipariş vermek istiyorum.%0A%0A";
+ message+="*SİPARİŞ DETAYLARI*%0A";
 
-  event.preventDefault();
+ cart.forEach(item=>{
+  const subtotal=item.price*item.quantity;
+  total+=subtotal;
+  message+=`%0A• ${item.name} (${item.unit})`;
+  message+=`%0A  ${item.quantity} adet x ${money(item.price)} = ${money(subtotal)}`;
+ });
 
-  if (cart.length === 0) {
-    alert("Sepetiniz boş.");
-    return;
-  }
+ message+=`%0A%0A*TOPLAM: ${money(total)}*`;
+ message+=`%0A%0A*MÜŞTERİ BİLGİLERİ*`;
+ message+=`%0AAd Soyad: ${encodeURIComponent(name)}`;
+ message+=`%0ATelefon: ${encodeURIComponent(phone)}`;
+ message+=`%0AAdres: ${encodeURIComponent(address)}`;
+ message+="%0A%0ASiparişimi onaylamanızı rica ederim.";
 
-  const name = document.getElementById("customerName").value.trim();
-  const phone = document.getElementById("customerPhone").value.trim();
-  const address = document.getElementById("customerAddress").value.trim();
+ const url="https://wa.me/905304540627?text="+message;
+ window.open(url,"_blank");
+}
 
-  if (!name || !phone || !address) {
-    alert("Lütfen bütün bilgileri doldurun.");
-    return;
-  }
-
-  const digits = phone.replace(/\D/g, "");
-
-  if (digits.length < 10 || digits.length > 15) {
-    alert("Lütfen geçerli bir telefon numarası girin.");
-    return;
-  }
-
-  let total = 0;
-
-  let message =
-    "MERHABA, ÇAKIRBEY KÜNEFE'DEN SİPARİŞ VERMEK İSTİYORUM.\n\n" +
-    "MÜŞTERİ BİLGİLERİ\n" +
-    "Ad Soyad: " + name + "\n" +
-    "Telefon: " + phone + "\n" +
-    "Adres: " + address + "\n\n" +
-    "SİPARİŞ LİSTESİ\n";
-
-  cart.forEach((item, index) => {
-
-    const itemTotal = item.price * item.quantity;
-    total += itemTotal;
-
-    message +=
-      "\n" + (index + 1) + ". " + item.name + "\n" +
-      (item.size ? "Porsiyon: " + item.size + "\n" : "") +
-      "Adet: " + item.quantity + "\n" +
-      "Birim fiyat: " + money(item.price) + "\n" +
-      "Ara toplam: " + money(itemTotal) + "\n";
-
-  });
-
-  message +=
-    "\nGENEL TOPLAM: " + money(total) +
-    "\n\nSiparişimi onaylamak istiyorum.";
-
-  const whatsappUrl =
-    "https://wa.me/" + whatsappNumber +
-    "?text=" + encodeURIComponent(message);
-
-  window.open(whatsappUrl, "_blank");
-
-});
-
-/* KATEGORİ SEÇİMİ */
-
-document.querySelectorAll(".tab").forEach(button => {
-
-  button.addEventListener("click", () => {
-
-    document.querySelectorAll(".tab").forEach(tab => {
-      tab.classList.remove("active");
-    });
-
-    button.classList.add("active");
-
-    renderMenu(button.dataset.category);
-
-  });
-
-});
-
-/* SEPETE GİT */
-
-document.getElementById("cartNav").addEventListener("click", () => {
-
-  document.getElementById("sepet").scrollIntoView({
-    behavior: "smooth"
-  });
-
-});
-
-/* MOBİL MENÜ */
-
-const menuToggle = document.getElementById("menuToggle");
-const navLinks = document.getElementById("navLinks");
-
-menuToggle.addEventListener("click", () => {
-  navLinks.classList.toggle("open");
-});
-
-navLinks.querySelectorAll("a").forEach(link => {
-
-  link.addEventListener("click", () => {
-    navLinks.classList.remove("open");
-  });
-
-});
-
-/* YIL */
-
-document.getElementById("year").textContent =
-  new Date().getFullYear();
-
-/* SAYFA AÇILINCA */
-
-renderMenu("kunefe");
+document.getElementById("year").textContent=new Date().getFullYear();
+renderProducts();
 renderCart();
-
 </script>
 
 </body>
